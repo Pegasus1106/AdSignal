@@ -1,0 +1,128 @@
+{
+  "kestrel_books": {
+    "eligible_transactions": 306,
+    "eligible_window_closed": 296,
+    "findings_by_label": {
+      "CAMPAIGN_CONTEXT_LOST": 10,
+      "DUPLICATE_EMISSION": 10,
+      "INVALID_REVENUE_EVENT": 7,
+      "MISSING_PURCHASE_TAG": 10,
+      "TRANSACTION_ID_MISMATCH": 7,
+      "VALUE_MISMATCH": 10
+    },
+    "findings_by_severity": {
+      "high": 44,
+      "medium": 10
+    },
+    "orphan_events": 7,
+    "orphan_events_linked": 7,
+    "refunds": {
+      "ledger_amount": "285.36",
+      "ledger_count": 18,
+      "observed_count": 18
+    },
+    "revenue": {
+      "basis": "eligible transactions whose delivery window has closed; first analytics row per transaction",
+      "expected_value": "12648.35",
+      "ledger_product_revenue": "12309.82",
+      "observed_product_revenue": "11512.11",
+      "observed_value": "11808.76",
+      "product_revenue_discrepancy": "-797.71",
+      "value_discrepancy": "-839.59"
+    },
+    "states": {
+      "CONSENT_EXCLUDED": 27,
+      "CURRENCY_MISMATCH": 7,
+      "DUPLICATE_EMISSION": 10,
+      "MATCHED": 252,
+      "MISSING_AFTER_WINDOW": 17,
+      "PENDING_EXPORT": 10,
+      "VALUE_MISMATCH": 10
+    },
+    "transactions_total": 333
+  },
+  "lumen_beauty": {
+    "eligible_transactions": 306,
+    "eligible_window_closed": 296,
+    "findings_by_label": {
+      "CAMPAIGN_CONTEXT_LOST": 10,
+      "DUPLICATE_EMISSION": 10,
+      "INVALID_REVENUE_EVENT": 7,
+      "MISSING_PURCHASE_TAG": 10,
+      "TRANSACTION_ID_MISMATCH": 7,
+      "VALUE_MISMATCH": 10
+    },
+    "findings_by_severity": {
+      "high": 44,
+      "medium": 10
+    },
+    "orphan_events": 7,
+    "orphan_events_linked": 7,
+    "refunds": {
+      "ledger_amount": "462.80",
+      "ledger_count": 17,
+      "observed_count": 17
+    },
+    "revenue": {
+      "basis": "eligible transactions whose delivery window has closed; first analytics row per transaction",
+      "expected_value": "20014.70",
+      "ledger_product_revenue": "20014.70",
+      "observed_product_revenue": "18523.30",
+      "observed_value": "18577.56",
+      "product_revenue_discrepancy": "-1491.40",
+      "value_discrepancy": "-1437.14"
+    },
+    "states": {
+      "CONSENT_EXCLUDED": 27,
+      "CURRENCY_MISMATCH": 7,
+      "DUPLICATE_EMISSION": 10,
+      "MATCHED": 252,
+      "MISSING_AFTER_WINDOW": 17,
+      "PENDING_EXPORT": 10,
+      "VALUE_MISMATCH": 10
+    },
+    "transactions_total": 333
+  },
+  "northwind_outdoor": {
+    "eligible_transactions": 307,
+    "eligible_window_closed": 297,
+    "findings_by_label": {
+      "CAMPAIGN_CONTEXT_LOST": 10,
+      "DUPLICATE_EMISSION": 10,
+      "INVALID_REVENUE_EVENT": 7,
+      "MISSING_PURCHASE_TAG": 10,
+      "TRANSACTION_ID_MISMATCH": 7,
+      "VALUE_MISMATCH": 10
+    },
+    "findings_by_severity": {
+      "high": 44,
+      "medium": 10
+    },
+    "orphan_events": 7,
+    "orphan_events_linked": 7,
+    "refunds": {
+      "ledger_amount": "1631.35",
+      "ledger_count": 17,
+      "observed_count": 17
+    },
+    "revenue": {
+      "basis": "eligible transactions whose delivery window has closed; first analytics row per transaction",
+      "expected_value": "68152.10",
+      "ledger_product_revenue": "68152.10",
+      "observed_product_revenue": "64363.30",
+      "observed_value": "64440.57",
+      "product_revenue_discrepancy": "-3788.80",
+      "value_discrepancy": "-3711.53"
+    },
+    "states": {
+      "CONSENT_EXCLUDED": 27,
+      "CURRENCY_MISMATCH": 7,
+      "DUPLICATE_EMISSION": 10,
+      "MATCHED": 253,
+      "MISSING_AFTER_WINDOW": 17,
+      "PENDING_EXPORT": 10,
+      "VALUE_MISMATCH": 10
+    },
+    "transactions_total": 334
+  }
+}

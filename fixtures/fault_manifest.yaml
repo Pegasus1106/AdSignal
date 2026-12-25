@@ -1,0 +1,57 @@
+# Fault manifest for the deterministic offline dataset.
+#
+# This file is read ONLY by the fixture generator and the evaluator.
+# The reconciliation engine and diagnostic rules never see it; they must infer
+# each problem from observable evidence (ledger, event audit, analytics rows).
+manifest_version: 1
+seed: 20261224
+# Point in time at which the validation run is evaluated (UTC).
+as_of: "2026-12-20T12:00:00Z"
+total_transactions: 1000
+advertisers: [northwind_outdoor, lumen_beauty, kestrel_books]
+# Share of orders that arrive with UTM campaign context (rest are direct).
+campaign_entry_rate: 0.55
+# Share of clean, consented orders that later receive a refund.
+refund_rate: 0.06
+
+faults:
+  duplicate_purchase:
+    rate: 0.03
+    injected_issue: Confirmation-page reload re-sends purchase (reload guard disabled)
+    expected_label: DUPLICATE_EMISSION
+    expected_state: DUPLICATE_EMISSION
+  missing_currency:
+    rate: 0.02
+    injected_issue: Purchase payload omits currency
+    expected_label: INVALID_REVENUE_EVENT
+    expected_state: CURRENCY_MISMATCH
+  wrong_transaction_id:
+    rate: 0.02
+    injected_issue: Tag reads the unprefixed order number instead of the ledger transaction ID
+    expected_label: TRANSACTION_ID_MISMATCH
+    expected_state: MISSING_AFTER_WINDOW
+  missing_tag_trigger:
+    rate: 0.03
+    injected_issue: Checkout succeeds but the purchase tag never fires
+    expected_label: MISSING_PURCHASE_TAG
+    expected_state: MISSING_AFTER_WINDOW
+  lost_campaign_context:
+    rate: 0.03
+    injected_issue: Purchase tag reads UTM from the confirmation URL instead of stored landing context
+    expected_label: CAMPAIGN_CONTEXT_LOST
+    expected_state: MATCHED
+  consent_denied:
+    rate: 0.08
+    injected_issue: User declines analytics consent
+    expected_label: CONSENT_EXCLUDED
+    expected_state: CONSENT_EXCLUDED
+  export_delayed:
+    rate: 0.03
+    injected_issue: Analytics export batch has not arrived yet (order inside the delivery window)
+    expected_label: PENDING_EXPORT
+    expected_state: PENDING_EXPORT
+  incorrect_revenue:
+    rate: 0.03
+    injected_issue: Revenue mapped with the wrong components (tax/shipping included or swapped)
+    expected_label: VALUE_MISMATCH
+    expected_state: VALUE_MISMATCH

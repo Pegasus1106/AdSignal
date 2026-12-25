@@ -1,0 +1,18 @@
+# TEST-ONLY keys for Playwright against a throwaway SQLite database. Never use outside e2e.
+keys:
+- key_id: storefront-northwind_outdoor
+  role: storefront
+  advertisers: [northwind_outdoor]
+  secret_sha256: f0eaf5e0f1e669dfcd3fd2cd3db6bd8a96d64dd7be8de4d04bb8051cf7d439bb
+- key_id: storefront-lumen_beauty
+  role: storefront
+  advertisers: [lumen_beauty]
+  secret_sha256: 2f0485e8d2fa7e6ec0b80565b474cc1960b726cb8b9dfa9a28519c449eb91999
+- key_id: storefront-kestrel_books
+  role: storefront
+  advertisers: [kestrel_books]
+  secret_sha256: a73a7be3d23853209c0f4e51a58734265b0f88b78315912d7ca4ca8171c4fc9a
+- key_id: agency-e2e
+  role: agency
+  advertisers: [northwind_outdoor, lumen_beauty, kestrel_books]
+  secret_sha256: 6b615844bd06802c0c1d667d9df57b369e21d43101d903d4951280d393ad9ed8

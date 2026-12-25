@@ -1,0 +1,46 @@
+# Fictional advertiser. All products, prices, and customers are synthetic.
+config_version: 3
+advertiser_id: lumen_beauty
+name: Lumen Beauty (fictional)
+currency: EUR
+transaction_prefix: LMB
+reporting_timezone: Europe/Berlin
+
+brand:
+  tagline: "Simple skincare, made in small batches"
+  accent_color: "#a2456b"
+
+pricing:
+  tax_rate: "0.1900"
+  shipping_flat: "4.90"
+  free_shipping_over: "60.00"
+
+measurement:
+  value_definition: items_subtotal
+  # This client's GA4 export historically lands later; use a wider window.
+  delivery_window_hours: 96
+  amount_tolerance: "0.01"
+  compare_fields: [value, tax, shipping, items]
+  event_names:
+    view_item: view_item
+    add_to_cart: add_to_cart
+    begin_checkout: begin_checkout
+    purchase: purchase
+    refund: refund
+  field_mappings:
+    transaction_id: ecommerce.transaction_id
+    value: ecommerce.value
+    tax: ecommerce.tax
+    shipping: ecommerce.shipping
+    currency: ecommerce.currency
+    items: ecommerce.items
+    campaign_source: campaign_context.source
+    campaign_medium: campaign_context.medium
+    campaign_name: campaign_context.campaign
+
+catalog:
+  - {product_id: LMB-SER-VC, name: "Vitamin C Serum 30ml", category: Skincare, price: "38.00", description: "Lightweight vitamin C serum for morning use under sunscreen."}
+  - {product_id: LMB-CRM-NT, name: "Night Repair Cream", category: Skincare, price: "44.50", description: "Rich night cream with ceramides for dry and combination skin."}
+  - {product_id: LMB-CLN-GL, name: "Gentle Gel Cleanser", category: Skincare, price: "18.90", description: "pH-balanced gel cleanser that removes sunscreen without tightness."}
+  - {product_id: LMB-SPF-50, name: "Daily Fluid SPF 50", category: Suncare, price: "24.00", description: "Fluid SPF 50 with no white cast, suitable for daily wear."}
+  - {product_id: LMB-LIP-RS, name: "Tinted Lip Balm Rose", category: Makeup, price: "12.50", description: "Tinted lip balm in a soft rose shade with shea butter."}

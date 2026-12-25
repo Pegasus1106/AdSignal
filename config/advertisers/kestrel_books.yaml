@@ -1,0 +1,47 @@
+# Fictional advertiser. All products, prices, and customers are synthetic.
+config_version: 2
+advertiser_id: kestrel_books
+name: Kestrel Books (fictional)
+currency: GBP
+transaction_prefix: KSB
+reporting_timezone: Europe/London
+
+brand:
+  tagline: "An independent bookshop, online"
+  accent_color: "#7a4b1e"
+
+pricing:
+  tax_rate: "0.0000"   # UK books are zero-rated for VAT.
+  shipping_flat: "3.49"
+  free_shipping_over: "25.00"
+
+measurement:
+  # This client reports GA4 `value` as the full order total (items + tax + shipping).
+  # The reconciliation engine compares using the same definition on both sides.
+  value_definition: order_total
+  delivery_window_hours: 72
+  amount_tolerance: "0.01"
+  compare_fields: [value, shipping, items]
+  event_names:
+    view_item: view_item
+    add_to_cart: add_to_cart
+    begin_checkout: begin_checkout
+    purchase: purchase
+    refund: refund
+  field_mappings:
+    transaction_id: ecommerce.transaction_id
+    value: ecommerce.value
+    tax: ecommerce.tax
+    shipping: ecommerce.shipping
+    currency: ecommerce.currency
+    items: ecommerce.items
+    campaign_source: campaign_context.source
+    campaign_medium: campaign_context.medium
+    campaign_name: campaign_context.campaign
+
+catalog:
+  - {product_id: KSB-9780000000017, name: "The Quiet Estuary (hardback)", category: Fiction, price: "18.99", description: "A novel about three generations of a family on the edge of a tidal river."}
+  - {product_id: KSB-9780000000024, name: "Field Notes on Moorland Birds", category: Nature, price: "24.00", description: "An illustrated field guide to the birds of upland heath and bog."}
+  - {product_id: KSB-9780000000031, name: "A Short History of Maps", category: History, price: "12.99", description: "How people have drawn the world, from clay tablets to satellites."}
+  - {product_id: KSB-9780000000048, name: "Baking with Rye", category: Food, price: "21.50", description: "Breads, cakes, and crackers built around rye flour."}
+  - {product_id: KSB-9780000000055, name: "Pocket Star Atlas", category: Science, price: "9.99", description: "A pocket atlas of the night sky for binoculars and small telescopes."}

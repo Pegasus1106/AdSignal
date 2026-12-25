@@ -1,0 +1,48 @@
+# Fictional advertiser. All products, prices, and customers are synthetic.
+config_version: 4
+advertiser_id: northwind_outdoor
+name: Northwind Outdoor Co. (fictional)
+currency: USD
+transaction_prefix: NWO
+reporting_timezone: America/New_York
+
+brand:
+  tagline: "Gear for long weekends outside"
+  accent_color: "#2f6b3b"
+
+pricing:
+  tax_rate: "0.0800"
+  shipping_flat: "6.95"
+  free_shipping_over: "150.00"
+
+measurement:
+  # GA4 `value` on purchase = sum(price * quantity), excluding tax and shipping.
+  value_definition: items_subtotal
+  delivery_window_hours: 72
+  amount_tolerance: "0.01"
+  compare_fields: [value, tax, shipping, items]
+  event_names:
+    view_item: view_item
+    add_to_cart: add_to_cart
+    begin_checkout: begin_checkout
+    purchase: purchase
+    refund: refund
+  # Where the GTM GA4 event tag reads each parameter from (Data Layer Variables).
+  field_mappings:
+    transaction_id: ecommerce.transaction_id
+    value: ecommerce.value
+    tax: ecommerce.tax
+    shipping: ecommerce.shipping
+    currency: ecommerce.currency
+    items: ecommerce.items
+    campaign_source: campaign_context.source
+    campaign_medium: campaign_context.medium
+    campaign_name: campaign_context.campaign
+
+catalog:
+  - {product_id: NWO-TENT-2P, name: "Ridgeline 2P Tent", category: Shelter, price: "189.00", description: "Freestanding two-person tent with two doors and a 1.6 kg trail weight."}
+  - {product_id: NWO-BAG-20F, name: "Cirrus 20F Sleeping Bag", category: Sleep, price: "129.00", description: "Synthetic-fill mummy bag rated to -6 °C, packs to the size of a loaf of bread."}
+  - {product_id: NWO-PACK-45, name: "Switchback 45L Pack", category: Packs, price: "149.50", description: "45-litre pack with an adjustable back panel and a removable lid pocket."}
+  - {product_id: NWO-STOVE-1, name: "Ember Canister Stove", category: Cooking, price: "39.95", description: "Compact canister stove that boils a litre of water in about four minutes."}
+  - {product_id: NWO-LAMP-HD, name: "Lumen 400 Headlamp", category: Lighting, price: "34.00", description: "400-lumen rechargeable headlamp with a red night mode."}
+  - {product_id: NWO-FILTER, name: "Clearwater Squeeze Filter", category: Water, price: "27.50", description: "Squeeze filter for streams and lakes; screws onto standard bottles."}

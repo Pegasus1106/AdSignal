@@ -1,0 +1,21 @@
+# Local PostgreSQL ledger. No hosted database is used (see docs/cost_and_cleanup.md).
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: adsignal-postgres
+    environment:
+      POSTGRES_DB: adsignal
+      POSTGRES_USER: adsignal
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-adsignal_local_dev}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - adsignal_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U adsignal -d adsignal"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  adsignal_pgdata:
